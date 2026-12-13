@@ -98,7 +98,58 @@
         padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
       }
       nav.main a:hover{background:var(--bg-soft)}
+      nav.main a.active{background:var(--bg-soft);color:var(--gold);font-weight:500}
       @media (max-width:640px){ nav.main a{padding:10px 8px;font-size:13px} .brand{font-size:26px} }
+
+      /* ---------- Halaman Harga ---------- */
+      #hargaView{display:none}
+      #hargaView.active{display:block}
+      .price-hero{
+        text-align:center;padding:64px 0 48px;
+        background:
+          radial-gradient(ellipse 60% 45% at 50% 0%, color-mix(in srgb, var(--gold-soft) 22%, transparent), transparent 70%),
+          var(--bg);
+      }
+      .price-hero h1{font-size:clamp(32px,6vw,48px);max-width:720px;margin:12px auto 12px}
+      .price-hero p.lead{max-width:580px;margin:0 auto;color:var(--ink-soft);font-size:17px}
+      .price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:stretch}
+      .price-card .tpl-body .feats li::before{content:"✓";font-size:13px;top:7px;font-weight:600}
+      .price-card .feats li.no{color:var(--ink-soft)}
+      .price-card .feats li.no::before{content:"—";color:var(--ink-soft)}
+      .compare-wrap{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+      table.compare{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+      table.compare col.c-feat{width:34%}
+      table.compare col.c-pkg{width:22%}
+      table.compare th,table.compare td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top;word-wrap:break-word}
+      table.compare th:first-child,table.compare td:first-child{text-align:left}
+      table.compare thead th{background:var(--bg-soft);font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700;line-height:1.2}
+      table.compare thead th .th-price{display:block;font-family:"Jost",sans-serif;font-size:13px;font-weight:500;color:var(--gold);margin-top:2px;letter-spacing:.02em}
+      table.compare tbody tr:last-child td{border-bottom:none}
+      table.compare tbody tr:nth-child(even){background:color-mix(in srgb, var(--bg-soft) 45%, transparent)}
+      table.compare td.feat{font-weight:500;color:var(--ink)}
+      table.compare td.feat small{display:block;font-weight:300;color:var(--ink-soft);font-size:12.5px;margin-top:2px}
+      .check{color:var(--ok);font-weight:600}
+      .dash{color:var(--ink-soft)}
+      .compare-note{font-size:13px;color:var(--ink-soft);text-align:center;margin:14px auto 0;max-width:640px}
+      @media (max-width:720px){
+        table.compare{font-size:13.5px}
+        table.compare th,table.compare td{padding:10px 8px}
+        table.compare thead th{font-size:15px}
+        table.compare thead th .th-price{font-size:11.5px}
+        table.compare td.feat small{font-size:11.5px}
+      }
+      .included{
+        background:var(--surface);border:1px solid var(--line);border-radius:20px;
+        padding:28px 26px;box-shadow:var(--shadow);
+      }
+      .included h3{font-size:23px;margin-bottom:6px}
+      .included p{color:var(--ink-soft);margin:0 0 16px;font-size:15px}
+      .included ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;font-size:15px}
+      @media (max-width:640px){ .included ul{grid-template-columns:1fr} }
+      .included li{padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed var(--line)}
+      .included li::before{content:"✦";position:absolute;left:2px;color:var(--gold);font-size:12px;top:9px}
+      .harga-link-row{text-align:center;margin-top:22px}
+      .harga-link-row a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold-soft);padding-bottom:2px}
 
       /* ---------- Hero ---------- */
       .hero{
@@ -558,6 +609,7 @@
           <a class="brand" href="#atas">Sah Online<small>Undangan Digital</small></a>
           <nav class="main" aria-label="Navigasi utama">
             <a href="#katalog">Katalog</a>
+            <a href="#harga" data-open-harga>Harga</a>
             <a href="#cara-order">Cara Order</a>
             <a href="#faq">FAQ</a>
             <a href="#coba-nama">Coba Nama Tamu</a>
@@ -575,7 +627,8 @@
             <p class="lead">Pilih template, kirim data lewat WhatsApp, dan admin kami yang mengerjakan undangannya. Kamu tinggal terima link jadi dan sebarkan ke tamu — tanpa ribet edit sendiri.</p>
             <div class="hero-cta">
               <a class="btn btn-gold" href="#katalog">Lihat Katalog Template</a>
-              <button class="btn btn-outline" type="button" data-open-demo="gold">Buka Contoh Undangan</button>
+              <a class="btn btn-outline" href="#harga" data-open-harga>Lihat Harga &amp; Paket</a>
+              <button class="btn btn-ghost" type="button" data-open-demo="gold">Buka Contoh Undangan</button>
             </div>
             <p class="hero-note">Semua nama, tanggal, dan nomor di halaman ini adalah contoh demo.</p>
           </div>
@@ -733,6 +786,9 @@
                 </div>
               </article>
             </div>
+            <div class="harga-link-row">
+              <a href="#harga" data-open-harga>Bandingkan ketiga paket secara detail di Halaman Harga →</a>
+            </div>
           </div>
         </section>
 
@@ -815,6 +871,250 @@
             <footer class="site">
               <div class="script">Sah Online</div>
               <p>Website demo MVP undangan digital pernikahan.<br />Seluruh contoh nama, tanggal, lokasi, dan nomor rekening pada halaman ini adalah data contoh untuk keperluan demo.</p>
+            </footer>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= HALAMAN HARGA ================= -->
+    <div id="hargaView" aria-hidden="true">
+      <header class="site">
+        <div class="wrap site-in">
+          <a class="brand" href="#" data-close-harga>Sah Online<small>Undangan Digital</small></a>
+          <nav class="main" aria-label="Navigasi halaman harga">
+            <a href="#" data-close-harga>Beranda</a>
+            <a href="#katalog" data-goto="katalog">Katalog</a>
+            <a href="#harga" class="active" aria-current="page">Harga</a>
+            <a href="#cara-order" data-goto="cara-order">Cara Order</a>
+            <a href="#faq-harga">FAQ Harga</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="price-hero">
+          <div class="wrap">
+            <span class="demo-badge">Harga — Masih Draft untuk Demo</span>
+            <h1>Harga Undangan Digital, Sekali Bayar per Undangan</h1>
+            <p class="lead">Tiga paket dengan template yang sama-sama dibuatkan admin sampai beres. Bedanya ada di jumlah foto, amplop digital, love story, musik, jumlah revisi, dan prioritas pengerjaan — bukan di ribetnya: kamu tetap tinggal kirim data lewat WhatsApp.</p>
+            <p class="hero-note">Harga Rp49rb, Rp79rb, dan Rp99rb di halaman ini adalah harga draft tahap demo dan masih bisa berubah. Harga pasti dikonfirmasi admin saat order.</p>
+          </div>
+        </section>
+
+        <!-- Kartu paket -->
+        <section class="section" style="padding-top:8px">
+          <div class="wrap">
+            <div class="section-head">
+              <div class="ornament">✦</div>
+              <h2>Pilih Paketmu</h2>
+              <p>Buka demonya dulu untuk merasakan template-nya, lalu order paket yang paling cocok.</p>
+            </div>
+            <div class="price-cards">
+              <article class="tpl price-card">
+                <div class="tpl-preview pv-gold">
+                  <div class="pv-frame"></div>
+                  <div class="pv-names">Nadia<br />&amp; Fajar</div>
+                </div>
+                <div class="tpl-body">
+                  <h3>Elegan Gold</h3>
+                  <p class="tpl-tag">Untuk undangan yang lengkap dan ringkas.</p>
+                  <div class="price">Rp49<small>rb</small></div>
+                  <p class="price-note">Harga draft — sekali bayar per undangan, bukan per tamu</p>
+                  <ul class="feats">
+                    <li>Cover dengan nama tamu personal</li>
+                    <li>Countdown menuju hari acara</li>
+                    <li>Detail akad &amp; resepsi + tombol Google Maps</li>
+                    <li>Galeri hingga 6 foto</li>
+                    <li>RSVP &amp; kolom ucapan</li>
+                    <li>Amplop digital 1 nomor rekening</li>
+                    <li>4 pilihan varian warna</li>
+                    <li>Revisi minor 1 kali</li>
+                    <li class="no">Halaman love story</li>
+                    <li class="no">Musik latar instrumental</li>
+                    <li class="no">Prioritas pengerjaan</li>
+                  </ul>
+                  <div class="tpl-actions">
+                    <button class="btn btn-gold" type="button" data-open-demo="gold">Lihat Demo</button>
+                    <button class="btn btn-outline" type="button" data-order="Elegan Gold — Rp49rb">Order Paket Ini</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tpl price-card">
+                <div class="tpl-preview pv-sage">
+                  <div class="pv-frame"></div>
+                  <div class="pv-names">Nadia<br />&amp; Fajar</div>
+                </div>
+                <div class="tpl-body">
+                  <h3>Sage Garden</h3>
+                  <p class="tpl-tag">Lebih banyak foto, ada love story dan musik latar.</p>
+                  <div class="price">Rp79<small>rb</small></div>
+                  <p class="price-note">Harga draft — sekali bayar per undangan, bukan per tamu</p>
+                  <ul class="feats">
+                    <li>Semua fitur Elegan Gold</li>
+                    <li>Galeri hingga 10 foto</li>
+                    <li>Amplop digital 2 rekening + 1 e-wallet</li>
+                    <li>Halaman cerita singkat (love story)</li>
+                    <li>Musik latar instrumental</li>
+                    <li>4 pilihan varian warna</li>
+                    <li>Revisi minor 2 kali</li>
+                    <li class="no">Prioritas pengerjaan</li>
+                  </ul>
+                  <div class="tpl-actions">
+                    <button class="btn btn-gold" type="button" data-open-demo="sage">Lihat Demo</button>
+                    <button class="btn btn-outline" type="button" data-order="Sage Garden — Rp79rb">Order Paket Ini</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="tpl featured price-card">
+                <div class="tpl-preview pv-midnight">
+                  <span class="pop-tag">Premium</span>
+                  <div class="pv-frame"></div>
+                  <div class="pv-names">Nadia<br />&amp; Fajar</div>
+                </div>
+                <div class="tpl-body">
+                  <h3>Midnight Classic</h3>
+                  <p class="tpl-tag">Tampilan hitam–emas premium dengan prioritas pengerjaan.</p>
+                  <div class="price">Rp99<small>rb</small></div>
+                  <p class="price-note">Harga draft — sekali bayar per undangan, bukan per tamu</p>
+                  <ul class="feats">
+                    <li>Semua fitur Sage Garden</li>
+                    <li>Galeri hingga 16 foto</li>
+                    <li>Amplop digital 2 rekening + 1 e-wallet</li>
+                    <li>Ornamen premium khas tema hitam–emas</li>
+                    <li>3 pilihan varian warna premium</li>
+                    <li>Revisi minor 3 kali</li>
+                    <li>Prioritas pengerjaan</li>
+                  </ul>
+                  <div class="tpl-actions">
+                    <button class="btn btn-gold" type="button" data-open-demo="midnight">Lihat Demo</button>
+                    <button class="btn btn-outline" type="button" data-order="Midnight Classic — Rp99rb">Order Paket Ini</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabel perbandingan -->
+        <section class="section" id="bandingkan" style="padding-top:8px">
+          <div class="wrap">
+            <div class="section-head">
+              <div class="ornament">✦</div>
+              <h2>Bandingkan Ketiga Paket</h2>
+              <p>Perbandingan lengkap supaya tidak salah pilih. Tanda ✓ berarti fitur termasuk di paket itu.</p>
+            </div>
+            <div class="compare-wrap">
+              <table class="compare" aria-label="Perbandingan fitur paket Sah Online">
+                <colgroup><col class="c-feat" /><col class="c-pkg" /><col class="c-pkg" /><col class="c-pkg" /></colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Fitur</th>
+                    <th scope="col">Elegan Gold<span class="th-price">Rp49rb</span></th>
+                    <th scope="col">Sage Garden<span class="th-price">Rp79rb</span></th>
+                    <th scope="col">Midnight Classic<span class="th-price">Rp99rb</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="feat">Harga<small>Sekali bayar per undangan</small></td><td>Rp49rb</td><td>Rp79rb</td><td>Rp99rb</td></tr>
+                  <tr><td class="feat">Dibuatkan admin sampai beres</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Cover dengan nama tamu personal</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Countdown menuju hari acara</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Detail akad &amp; resepsi + Google Maps</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">RSVP &amp; kolom ucapan</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Galeri foto</td><td>Hingga 6 foto</td><td>Hingga 10 foto</td><td>Hingga 16 foto</td></tr>
+                  <tr><td class="feat">Amplop digital</td><td>1 rekening</td><td>2 rekening + 1 e-wallet</td><td>2 rekening + 1 e-wallet</td></tr>
+                  <tr><td class="feat">Halaman love story<small>Cerita singkat perjalanan kalian</small></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Musik latar instrumental</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Ornamen premium hitam–emas</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+                  <tr><td class="feat">Pilihan varian warna</td><td>4 pilihan</td><td>4 pilihan</td><td>3 pilihan</td></tr>
+                  <tr><td class="feat">Revisi minor<small>Perbaikan teks, tanggal, nama, atau urutan foto — bukan ganti template</small></td><td>1 kali</td><td>2 kali</td><td>3 kali</td></tr>
+                  <tr><td class="feat">Prioritas pengerjaan</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="compare-note">Masih ragu memilih? Ceritakan kebutuhanmu ke admin lewat WhatsApp — misalnya jumlah foto dan apakah perlu love story — nanti dibantu pilihkan paket yang paling pas.</p>
+            <div class="harga-link-row">
+              <button class="btn btn-gold" type="button" data-order="Konsultasi pilihan paket (belum memilih)">Tanya Admin via WhatsApp</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sudah termasuk di semua paket -->
+        <section class="section" style="padding-top:8px">
+          <div class="wrap">
+            <div class="included">
+              <h3>Sudah Termasuk di Semua Paket</h3>
+              <p>Apa pun paket yang dipilih, dasar undangannya sama-sama lengkap. Perbedaan paket hanya pada fitur tambahan di tabel di atas.</p>
+              <ul>
+                <li>Dibuatkan admin — kamu tidak edit sendiri</li>
+                <li>Link undangan dengan nama tiap tamu</li>
+                <li>Countdown, detail acara, dan tombol peta</li>
+                <li>RSVP &amp; kolom ucapan untuk tamu</li>
+                <li>Galeri foto sesuai batas paket</li>
+                <li>Amplop digital sesuai batas paket</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Harga -->
+        <section class="section" id="faq-harga" style="padding-top:8px">
+          <div class="wrap">
+            <div class="section-head">
+              <div class="ornament">✦</div>
+              <h2>Pertanyaan Seputar Harga</h2>
+            </div>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>Apakah harga ini sekali bayar atau per tamu?</summary>
+                <p>Sekali bayar per undangan. Harga paket tidak dihitung per tamu dan tidak dihitung per link nama tamu — satu undangan untuk acaramu, disebar ke tamu sebanyak yang kamu perlukan sesuai arahan admin.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Apakah harga Rp49rb / Rp79rb / Rp99rb sudah final?</summary>
+                <p>Belum. Ketiga harga itu adalah harga draft untuk tahap demo dan masih bisa berubah. Harga pasti, termasuk bila ada kebutuhan tambahan di luar paket, selalu dikonfirmasi admin lewat WhatsApp sebelum pengerjaan dimulai — jadi tidak ada biaya kejutan di tengah jalan.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Revisi minor itu maksudnya apa?</summary>
+                <p>Revisi minor adalah perbaikan kecil seperti salah ketik nama atau gelar, perubahan jam acara, pergantian atau urutan foto, dan penyesuaian teks. Mengganti template, mengganti tema warna secara keseluruhan, atau mengubah susunan acara secara besar-besaran tidak termasuk revisi minor — diskusikan dulu dengan admin bila kamu membutuhkannya.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Kalau foto atau nomor amplop saya lebih dari batas paket bagaimana?</summary>
+                <p>Sampaikan jumlah foto dan nomor rekening/e-wallet yang kamu punya ke admin saat order. Admin akan menjelaskan apakah cukup dengan paket yang dipilih, lebih cocok naik paket, atau ada penyesuaian lain — beserta biayanya bila ada — sebelum undangan dikerjakan.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Bisakah saya naik paket setelah order?</summary>
+                <p>Bicarakan dengan admin sesegera mungkin. Selama undangan belum selesai dikerjakan, permintaan naik paket umumnya lebih mudah dibantu; selisih harga dan penyesuaian pengerjaannya akan dikonfirmasi admin terlebih dahulu.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Bagaimana cara membayarnya?</summary>
+                <p>Untuk tahap ini pembayaran diatur langsung dengan admin lewat WhatsApp. Halaman demo ini belum menyediakan pembayaran otomatis, dan tombol order di halaman ini masih berupa pengantar ke penjelasan WhatsApp — nomor resmi Sah Online akan dihubungkan begitu tersedia.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Paket mana yang pengerjaannya paling cepat?</summary>
+                <p>Midnight Classic mendapat prioritas pengerjaan dibanding dua paket lainnya. Estimasi waktu pastinya tetap diumumkan admin saat order, tergantung antrean dan kelengkapan data serta foto yang kamu kirim.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA akhir harga -->
+        <section class="section" style="padding-top:8px">
+          <div class="wrap">
+            <div class="final-cta">
+              <div class="script">Sah Online</div>
+              <h2>Sudah Tahu Paket yang Cocok?</h2>
+              <p>Pilih paketnya, klik order, lalu kirim data acaramu ke admin. Kamu tinggal terima link jadi dan sebarkan ke tamu.</p>
+              <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-cream" type="button" data-order="Konsultasi template (belum memilih)">Order via WhatsApp</button>
+                <button class="btn btn-line-light" type="button" data-close-harga>Kembali ke Beranda</button>
+              </div>
+            </div>
+            <footer class="site">
+              <div class="script">Sah Online</div>
+              <p>Website demo MVP undangan digital pernikahan.<br />Harga pada halaman ini adalah harga draft untuk keperluan demo dan dapat berubah. Seluruh contoh nama, tanggal, lokasi, dan nomor rekening adalah data contoh.</p>
             </footer>
           </div>
         </section>
@@ -1060,6 +1360,7 @@
         };
 
         var landingView = document.getElementById("landingView");
+        var hargaView = document.getElementById("hargaView");
         var demoView = document.getElementById("demoView");
         var demoShell = document.getElementById("demoShell");
         var themeLabel = document.getElementById("themeLabel");
@@ -1222,9 +1523,46 @@
           setVariant(VARIANTS[theme][0].id);
         }
 
+        /* ---------- Halaman Harga ---------- */
+        function openHarga() {
+          try { stopMusic(); } catch (e) {}
+          demoView.classList.remove("active");
+          demoView.setAttribute("aria-hidden", "true");
+          landingView.classList.add("hidden");
+          hargaView.classList.add("active");
+          hargaView.setAttribute("aria-hidden", "false");
+          window.scrollTo(0, 0);
+          try { window.history.replaceState(null, "", "#harga"); } catch (e) {}
+        }
+        function closeHarga(targetId) {
+          hargaView.classList.remove("active");
+          hargaView.setAttribute("aria-hidden", "true");
+          landingView.classList.remove("hidden");
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+          if (targetId) {
+            var el = document.getElementById(targetId);
+            if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+          }
+          window.scrollTo(0, 0);
+        }
+        var hargaBtns = document.querySelectorAll("[data-open-harga]");
+        for (var hi = 0; hi < hargaBtns.length; hi++) {
+          hargaBtns[hi].addEventListener("click", function (ev) { ev.preventDefault(); openHarga(); });
+        }
+        var hargaCloseBtns = document.querySelectorAll("[data-close-harga]");
+        for (var hc = 0; hc < hargaCloseBtns.length; hc++) {
+          hargaCloseBtns[hc].addEventListener("click", function (ev) { ev.preventDefault(); closeHarga(); });
+        }
+        var gotoBtns = document.querySelectorAll("[data-goto]");
+        for (var hg = 0; hg < gotoBtns.length; hg++) {
+          gotoBtns[hg].addEventListener("click", function (ev) { ev.preventDefault(); closeHarga(this.getAttribute("data-goto")); });
+        }
+
         function openDemo(theme) {
           setTheme(theme);
           renderGuest();
+          hargaView.classList.remove("active");
+          hargaView.setAttribute("aria-hidden", "true");
           landingView.classList.add("hidden");
           demoView.classList.add("active");
           demoView.setAttribute("aria-hidden", "false");
@@ -1234,6 +1572,8 @@
           stopMusic();
           demoView.classList.remove("active");
           demoView.setAttribute("aria-hidden", "true");
+          hargaView.classList.remove("active");
+          hargaView.setAttribute("aria-hidden", "true");
           landingView.classList.remove("hidden");
           document.getElementById("katalog").scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -1257,6 +1597,7 @@
         try {
           var tParam = new URLSearchParams(window.location.search).get("theme");
           if (tParam && THEMES[tParam]) openDemo(tParam);
+          else if (window.location.hash === "#harga") openHarga();
         } catch (e) {}
 
         /* ---------- Buka Undangan + Countdown ---------- */
